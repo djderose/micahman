@@ -242,7 +242,7 @@ select.txt option { color: #000; }
 .gate { display: flex; flex-direction: column; gap: 10px; align-items: center; }
 .gate .txt { text-align: center; letter-spacing: .3em; }
 .finale { text-align: center; } .finale .crystals { justify-content: center; margin: 10px 0; } .finale p { line-height: 1.5; font-weight: 800; }
-#toasts { position: fixed; top: calc(120px + env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; gap: 6px; align-items: center; z-index: 40; pointer-events: none; width: min(92vw, 460px); }
+#toasts { position: fixed; top: calc(150px + env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; gap: 6px; align-items: center; z-index: 40; pointer-events: none; width: min(92vw, 460px); }
 .toast { background: rgba(18,12,40,.95); border: 2px solid rgba(255,224,102,.6); color: #fff; border-radius: 14px; padding: 10px 14px; font-weight: 900; text-align: center; opacity: 0; transform: translateY(-8px); transition: opacity .3s, transform .3s; box-shadow: 0 8px 20px rgba(0,0,0,.35); }
 .toast.in { opacity: 1; transform: none; }
 #fade { position: fixed; inset: 0; background: #0b0716; opacity: 0; pointer-events: none; transition: opacity .3s; z-index: 50; }
@@ -263,6 +263,8 @@ select.txt option { color: #000; }
   .choice { min-height: 46px; } .q-text { font-size: 1.7rem; margin: 2px 0 6px; }
   .spell { min-height: 44px; padding: 8px; } #bpanel { padding-top: 8px; } .bmsg { min-height: 80px; }
   #hud-quest { top: calc(70px + env(safe-area-inset-top)); }
+  #hud-grade { top: calc(104px + env(safe-area-inset-top)); }
+  #toasts { top: calc(80px + env(safe-area-inset-top)); }
 }
 
 /* pet evolution */
@@ -305,6 +307,78 @@ select.txt option { color: #000; }
 .lb-opt { display: flex; gap: 8px; align-items: center; font-weight: 800; opacity: .9; cursor: pointer; }
 .lb-opt input { width: 20px; height: 20px; accent-color: #6c5ce7; }
 .lb-note { font-size: .82rem; opacity: .72; margin: 8px 0 0; }
+
+/* grade progress */
+#hud-grade { position: absolute; top: calc(112px + env(safe-area-inset-top)); left: 10px; display: flex; align-items: center; gap: 6px; background: rgba(18,12,40,.78); color: #fff; border: none; border-radius: 12px; padding: 5px 10px; font-size: .8rem; font-weight: 900; font-family: inherit; }
+#hud-grade:empty { display: none; }
+#hud-grade b { font-family: 'Fredoka One', sans-serif; font-weight: 400; color: var(--gold); min-width: 2.4em; text-align: right; }
+.hg-bar { width: 64px; height: 7px; border-radius: 999px; background: rgba(255,255,255,.18); overflow: hidden; display: inline-block; }
+.hg-bar i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #ffd34d, #ffb84d); }
+.gbar { position: relative; height: 14px; border-radius: 999px; background: rgba(255,255,255,.12); margin: 6px 26px 6px 0; }
+.gbar.big { height: 20px; }
+.gbar > i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 999px; background: linear-gradient(90deg, #ffd34d, #ff9f43); transition: width 1.1s cubic-bezier(.2,.8,.2,1); }
+.gtick { position: absolute; top: -3px; bottom: -3px; width: 3px; margin-left: -1.5px; border-radius: 2px; background: rgba(255,255,255,.35); }
+.gtick.on { background: #fff; }
+.gcap { position: absolute; right: -26px; top: 50%; transform: translateY(-50%); font-size: 1.25rem; line-height: 1; }
+.gp-hero { background: rgba(255,224,102,.08); border: 2px solid rgba(255,224,102,.3); border-radius: 16px; padding: 10px 14px; margin: 4px 0 10px; }
+.gp-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-family: 'Fredoka One', sans-serif; font-size: 1.25rem; }
+.gp-top b { font-weight: 400; } .gp-top small { font-family: 'Nunito', sans-serif; font-weight: 800; font-size: .85rem; opacity: .75; }
+.gp-pct { color: var(--gold); font-size: 1.5rem; }
+.gp-sub { font-weight: 800; opacity: .9; line-height: 1.45; margin: 4px 0 0; }
+.mygrade .gp-top { font-size: 1.4rem; }
+.mg-skills { display: flex; flex-direction: column; gap: 6px; }
+.mg-skill { display: grid; grid-template-columns: auto minmax(140px, 1.3fr) 1fr auto; gap: 4px 8px; align-items: center; background: rgba(255,255,255,.05); border-radius: 10px; padding: 6px 10px; font-weight: 800; text-align: left; }
+.mg-skill .sk-bar { grid-column: 3; grid-row: 1; } .mg-word { grid-column: 4; grid-row: 1; text-align: right; }
+.mg-word { font-size: .78rem; opacity: .85; white-space: nowrap; }
+.mg-skill.done .mg-word { color: #b9f6ca; opacity: 1; }
+.mg-done { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-weight: 800; }
+.mygrade .sk-bar i, .parent .sk-bar i { background: #338ced; border-radius: 999px; }
+.mg-skill.done .sk-bar i, .skill.done .sk-bar i { background: #0aac23; }
+.skill.off { opacity: .55; }
+.gcard { text-align: center; display: flex; flex-direction: column; gap: 8px; }
+.gcard .gbar { margin-left: 4px; }
+.gc-big { font-family: 'Fredoka One', sans-serif; font-size: 1.35rem; line-height: 1.3; margin: 4px 0 2px; }
+.gc-sub { font-weight: 800; margin: 0; font-size: 1.05rem; }
+.gcard p { margin: 4px 0; font-weight: 800; line-height: 1.45; }
+.gcard > * { position: relative; z-index: 1; } .gcard > .gc-confetti { z-index: 0; }
+.gc-confetti { width: 100%; max-width: 520px; height: auto; aspect-ratio: 520 / 150; display: block; margin: -6px auto -40px; pointer-events: none; }
+.gc-stage { width: 100%; max-width: 420px; height: auto; aspect-ratio: 560 / 380; display: block; margin: 0 auto; }
+.gc-rewards { display: flex; flex-direction: column; gap: 6px; align-items: center; }
+.gc-rewards div { background: rgba(255,224,102,.12); border: 2px solid rgba(255,224,102,.35); border-radius: 12px; padding: 8px 14px; font-weight: 900; }
+.gcard.grad .v-btns { display: flex; flex-direction: column; gap: 8px; }
+.gchips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.gchip { display: flex; flex-direction: column; align-items: center; min-width: 58px; padding: 6px 8px; border-radius: 12px; border: 2px solid rgba(255,255,255,.18); background: rgba(255,255,255,.06); color: #fff; font-weight: 900; line-height: 1.15; }
+.gchip small { font-size: .7rem; opacity: .8; }
+.gchip.cur { border-color: rgba(255,224,102,.7); }
+.gchip.on { background: #6c5ce7; border-color: #a29bfe; }
+.gchip.on.cur { border-color: #ffe066; }
+.how, .ts-table { margin: 10px 0; background: rgba(255,255,255,.05); border-radius: 12px; padding: 8px 12px; }
+.how summary, .ts-table summary { cursor: pointer; font-weight: 900; }
+.how p { line-height: 1.5; font-weight: 700; }
+.ghists { display: flex; flex-direction: column; gap: 4px; }
+.ghist { display: flex; gap: 10px; font-weight: 800; }
+.gh-date { opacity: .7; min-width: 52px; }
+.ts-range { display: flex; gap: 6px; margin-bottom: 8px; }
+.ts-tiles { margin-bottom: 8px; }
+.ts-delta { display: block; font-size: .72rem; opacity: .7; font-weight: 800; margin-top: 2px; }
+.ts { position: relative; display: flex; flex-direction: column; gap: 10px; }
+.ts-chart { background: rgba(255,255,255,.05); border-radius: 12px; padding: 8px 6px 4px; }
+.ts-title { font-weight: 900; font-size: .92rem; padding: 0 6px 4px; }
+.ts-title small { display: block; font-weight: 700; font-size: .72rem; opacity: .7; }
+.ts-cv { width: 100%; height: 120px; display: block; touch-action: pan-y; outline: none; border-radius: 8px; }
+.ts-cv:focus-visible { box-shadow: 0 0 0 2px #a29bfe; }
+.ts-tip { position: absolute; z-index: 2; pointer-events: none; background: #120c28; border: 1px solid rgba(255,255,255,.25); border-radius: 10px; padding: 7px 10px; min-width: 150px; box-shadow: 0 6px 18px rgba(0,0,0,.45); }
+.tt-head { font-size: .75rem; opacity: .75; font-weight: 800; margin-bottom: 3px; }
+.tt-row { display: flex; gap: 6px; align-items: baseline; font-size: .85rem; }
+.tt-row b { font-weight: 900; } .tt-row span { opacity: .7; font-weight: 700; font-size: .78rem; }
+.ts-table table { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: .85rem; }
+.ts-table th, .ts-table td { text-align: left; padding: 4px 6px; border-bottom: 1px solid rgba(255,255,255,.08); }
+.ts-table th { opacity: .7; font-weight: 900; }
+@media (max-width: 640px) {
+  .mg-skill { grid-template-columns: auto 1fr auto; }
+  .mg-skill .sk-bar { grid-column: 1 / -1; grid-row: 2; } .mg-word { grid-column: 3; }
+  .gchip { min-width: 52px; }
+}
 </style>
 </head>
 <body>
@@ -320,6 +394,7 @@ select.txt option { color: #000; }
   </div>
   <div id="hud-gold"><span>🪙</span><b id="hud-goldn">0</b></div>
   <button id="hud-quest"></button>
+  <button id="hud-grade" aria-label="My grade"></button>
   <div id="hud-btns">
     <button class="hbtn" data-act="bag" aria-label="Bag">🎒<small>Bag</small></button>
     <button class="hbtn" data-act="pets" aria-label="Pets">🐾<small>Pets</small></button>
@@ -514,6 +589,9 @@ const Sound = {
         case 'step': Nz(0.05, 0.02, 600); break;
         case 'buy': T(660, 0.08, 'square', 0.05); T(880, 0.08, 'square', 0.05, 0.06); T(1320, 0.14, 'square', 0.05, 0.12); break;
         case 'talk': T(520 + Math.random() * 120, 0.05, 'triangle', 0.04); break;
+        case 'milestone': [659, 784, 988, 1319].forEach((f, i) => T(f, 0.2, 'triangle', 0.12, i * 0.1)); T(1568, 0.4, 'sine', 0.08, 0.42); break;
+        case 'graduate': [523, 523, 659, 784, 659, 784, 1047].forEach((f, i) => T(f, i === 6 ? 0.6 : 0.18, 'triangle', 0.13, [0, 0.16, 0.32, 0.48, 0.72, 0.88, 1.04][i])); [1047, 1319, 1568, 2093].forEach((f, i) => T(f, 0.25, 'sine', 0.06, 1.5 + i * 0.09)); break;
+        case 'pop': Nz(0.12, 0.05, 2400, 0, 600); T(900 + Math.random() * 500, 0.08, 'sine', 0.03); break;
       }
     } catch (e) { /* ignore audio errors */ }
   },
@@ -666,6 +744,7 @@ const HATS = [
   { id: 'tophat', name: 'Top Hat',        price: 90 },
   { id: 'pirate', name: 'Pirate Hat',     price: 150 },
   { id: 'crown',  name: 'Royal Crown',    price: 400, lvl: 8 },
+  { id: 'grad',   name: 'Graduation Cap', price: 0, earn: true },
 ];
 const POTIONS = {
   small: { name: 'Small Potion', heal: 60,   price: 15,  icon: '🧪' },
@@ -1402,12 +1481,15 @@ const MathEngine = (() => {
     last[p.id] = { skill: id, text: q.text };
     return q;
   }
+  const HARD = 0.67;
   function record(p, q, correct, ms) {
-    const st = p.stats.skills; const s = st[q.skill] || (st[q.skill] = { a: 0, c: 0, d: 0.25, ms: 0 });
+    const st = p.stats.skills; const s = st[q.skill] || (st[q.skill] = { a: 0, c: 0, d: 0.25, ms: 0, hs: 0, top: 0.25 });
+    const wasHard = s.d >= HARD; // answers at Hard difficulty count toward mastering the skill (see Progress)
     s.a++; s.ms += Math.min(ms, 120000);
     if (correct) { s.c++; s.d = Math.min(1, s.d + (ms < q.quick * 1000 ? 0.08 : 0.04)); } else s.d = Math.max(0, s.d - 0.12);
     p.stats.q++; if (correct) p.stats.c++;
     p.stats.recent.push(correct ? 1 : 0); if (p.stats.recent.length > 50) p.stats.recent.shift();
+    if (typeof Progress !== 'undefined') Progress.onAnswer(p, q, correct, wasHard);
   }
   function check(q, input) {
     const norm = s => String(s).replace(/−/g, '-').replace(/[\s,]/g, '').replace(/^\+/, '').toLowerCase().replace(/\[([^\]\/]+)\/([^\]]+)\]/g, '$1/$2');
@@ -1423,9 +1505,150 @@ const MathEngine = (() => {
       .replace(/\^(−?\d+|\?)/g, '<sup>$1</sup>');
   }
   const GRADE_NAMES = { 1: '1st grade', 2: '2nd grade', 3: '3rd grade', 4: '4th grade', 5: '5th grade', 6: '6th grade', 7: '7th grade', 8: '8th grade' };
-  return { SKILLS: S, GRADES, GRADE_NAMES, next, record, check, fmt };
+  return { SKILLS: S, GRADES, GRADE_NAMES, HARD, next, record, check, fmt };
 })();
 
+
+/* =====================================================================
+   PROGRESS — how far through a grade a player is, 25/50/75% milestones,
+   graduation to the next grade, and a day-by-day log for the Parent Corner
+   ===================================================================== */
+const Progress = (() => {
+  const ME = typeof MathEngine !== 'undefined' ? MathEngine : require('./04_math.js');
+  const START = 0.25, HARD = ME.HARD, PROVE = 10, MISS = 1.5, MILES = [25, 50, 75], TOP_GRADE = 8, KEEP_DAYS = 400;
+  const cl = (v, a, b) => Math.max(a, Math.min(b, v));
+  const dayKey = (t = Date.now()) => { const d = new Date(t); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+
+  // A skill's progress has two halves:
+  //   1. Climb: the difficulty rises from where it starts (Easy) up to Hard. This half is kept once earned.
+  //   2. Prove it: at Hard, every right answer adds a point and every miss takes 1.5 away (0 to 10),
+  //      so it takes getting about 2 out of 3 Hard questions right, or better, to finish.
+  // The skill is mastered for good the moment the Hard score reaches 10.
+  function parts(s) {
+    const climb = cl(((s.top != null ? s.top : s.d) - START) / (HARD - START), 0, 1), prove = cl((s.hs || 0) / PROVE, 0, 1);
+    return { climb, prove };
+  }
+  function checkMastery(s, when = Date.now()) {
+    if (!s || s.m) return false;
+    const { climb, prove } = parts(s);
+    if (climb >= 1 && prove >= 1) { s.m = when; return true; }
+    return false;
+  }
+  function skill(p, id) {
+    const s = p.stats.skills[id], name = ME.SKILLS[id] ? ME.SKILLS[id].name : id;
+    if (!s || !s.a) return { id, name, prog: 0, mastered: false, tries: 0, acc: null, level: null, step: 'new' };
+    const acc = s.c / s.a, level = s.d < 0.34 ? 'Easy' : s.d < HARD ? 'Medium' : 'Hard';
+    if (s.m) return { id, name, prog: 1, mastered: true, tries: s.a, acc, level, step: 'done' };
+    const { climb, prove } = parts(s);
+    const prog = Math.min(0.99, 0.5 * climb + 0.5 * prove), step = climb < 1 ? 'climb' : 'prove';
+    return { id, name, prog, mastered: false, tries: s.a, acc, level, step, hardScore: s.hs || 0, need: PROVE };
+  }
+  function activeSkills(p, g) {
+    const f = p.settings && p.settings.focus && p.settings.focus[g];
+    const all = ME.GRADES[g] || [];
+    return f && f.length ? f.filter(id => all.includes(id)) : all;
+  }
+  function grade(p, g = p.grade) {
+    const list = activeSkills(p, g).map(id => skill(p, id));
+    const done = list.length > 0 && list.every(s => s.mastered);
+    const pct = done ? 1 : list.length ? Math.min(0.995, list.reduce((a, s) => a + s.prog, 0) / list.length) : 0;
+    return { g, pct, shown: Math.floor(pct * 100), skills: list, mastered: list.filter(s => s.mastered).length, total: list.length, done, next: Math.min(TOP_GRADE, g + 1) };
+  }
+  // "Math level": grade plus how far through it (3.45 = 45% through 3rd grade)
+  const level = p => { const r = grade(p); return p.grade + r.pct; };
+
+  /* ---------- setup, and estimates for saves made before progress tracking ---------- */
+  function ensure(p) {
+    if (!p.settings) return;
+    if (p.settings.autoGrade == null) p.settings.autoGrade = true;
+    if (!p.daily) p.daily = [];
+    if (!p.prog) p.prog = { v: 0, grades: {}, pending: [], intro: false, history: [] };
+    if (!p.prog.history) p.prog.history = [];
+    if (p.prog.v < 1) { migrate(p); p.prog.v = 1; }
+    const G = p.prog.grades; if (!G[p.grade]) G[p.grade] = { start: Date.now(), miles: [] };
+  }
+  function migrate(p) {
+    const now = Date.now();
+    for (const id in p.stats.skills) {
+      const s = p.stats.skills[id];
+      if (s.top == null) s.top = s.d;
+      // estimate the Hard score: about 6 right answers to climb to Hard, then rights minus misses
+      if (s.hs == null) s.hs = s.d >= HARD ? cl((s.c - 6) - MISS * (s.a - s.c), 0, PROVE) : 0;
+      checkMastery(s, now);
+    }
+    const G = p.prog.grades;
+    for (let g = 1; g <= TOP_GRADE; g++) {
+      if (g === p.grade) continue;
+      const r = grade(p, g);
+      if (r.done) { G[g] = { start: null, done: now, miles: MILES.slice(), est: true }; p.prog.history.push({ t: now, type: 'done', g, est: true }); }
+    }
+    const cur = grade(p);
+    G[p.grade] = { start: now, miles: MILES.filter(m => cur.pct * 100 >= m), est: true };
+    p.prog.history.push({ t: now, type: 'start', g: p.grade, est: true });
+    if (p.stats.q) { const e = day(p); e.g = p.grade; e.gp = cur.pct; } // starting point for the charts
+  }
+
+  /* ---------- the day-by-day log ---------- */
+  function day(p) {
+    const k = dayKey(); let e = p.daily[p.daily.length - 1];
+    if (!e || e.d !== k) { const pct = p.prog ? grade(p).pct : 0; e = { d: k, q: 0, c: 0, t: 0, g: p.grade, gp: pct, g0: p.grade, gp0: pct }; p.daily.push(e); if (p.daily.length > KEEP_DAYS) p.daily.splice(0, p.daily.length - KEEP_DAYS); }
+    return e;
+  }
+  let acc = 0, accFor = null;
+  function tick(p, dt) { if (accFor !== p) { flush(); accFor = p; } acc += dt; if (acc >= 5) flush(); }
+  function flush() { if (accFor && acc > 0 && accFor.daily) { day(accFor).t += acc; } acc = 0; }
+
+  /* ---------- after every answer ---------- */
+  function onAnswer(p, q, correct, wasHard) {
+    if (!p.prog) ensure(p);
+    const e = day(p); e.q++; if (correct) e.c++;
+    const s = p.stats.skills[q.skill];
+    if (s) {
+      s.top = Math.max(s.top == null ? s.d : s.top, s.d);
+      if (wasHard && !s.m) s.hs = cl((s.hs || 0) + (correct ? 1 : -MISS), 0, PROVE);
+      checkMastery(s);
+    }
+    check(p);
+  }
+  // looks for new milestones and for a finished grade; events are shown later, when the player is back on the map
+  function check(p, silent, noGrad) {
+    if (!p.prog) ensure(p);
+    const r = grade(p), G = p.prog.grades[p.grade] || (p.prog.grades[p.grade] = { start: Date.now(), miles: [] });
+    const e = day(p); e.g = p.grade; e.gp = r.pct;
+    for (const m of MILES) if (r.pct * 100 >= m && !G.miles.includes(m)) { G.miles.push(m); if (!silent) p.prog.pending.push({ type: 'mile', g: p.grade, m }); }
+    if (!noGrad && r.done && !G.done && !p.prog.pending.some(x => (x.type === 'grad' || x.type === 'ready') && x.g === p.grade)) {
+      if (p.settings.autoGrade !== false) p.prog.pending.push({ type: 'grad', g: p.grade, to: Math.min(TOP_GRADE, p.grade + 1) });
+      else if (!G.ready) { G.ready = true; p.prog.pending.push({ type: 'ready', g: p.grade }); }
+    }
+    return r;
+  }
+  function graduate(p, ev) {
+    const now = Date.now(), G = p.prog.grades, from = ev.g, to = ev.to, master = to === from;
+    G[from] = Object.assign(G[from] || { miles: [] }, { done: now });
+    p.prog.history.push({ t: now, type: 'done', g: from });
+    const again = !!G[from].again; G[from].again = false; // a grade finished before (a grown-up moved them back) gives no second reward
+    const gold = again ? 0 : 150; p.gold += gold;
+    const firstCap = !p.owned.hat.includes('grad'); if (firstCap) p.owned.hat.push('grad');
+    if (!master) {
+      p.grade = to; if (!G[to]) G[to] = { start: now, miles: [] }; else if (!G[to].start) G[to].start = now;
+      p.prog.history.push({ t: now, type: 'start', g: to, auto: true });
+      check(p, true); // anything already done in the new grade counts, quietly
+    } else { p.prog.master = now; day(p).gp = 1; }
+    return { gold, firstCap, master, again };
+  }
+  function parentSetGrade(p, g) { // a grown-up picked a grade in the Parent Corner
+    if (g === p.grade) return;
+    p.grade = g; const G = p.prog.grades; if (!G[g]) G[g] = { start: Date.now(), miles: [] };
+    if (G[g].done) { G[g].done = null; G[g].again = true; } // already finished: with auto move-up on, they move up again after their next answer
+    p.prog.pending = []; // nothing old pops up after a grown-up changes the grade
+    p.prog.history.push({ t: Date.now(), type: 'set', g });
+    check(p, true, true); // milestones already passed in that grade are marked quietly; graduation waits for the next answer
+  }
+  function mileReward(m) { return m; } // 25, 50 or 75 gold
+
+  return { MILES, PROVE, MISS, TOP_GRADE, HARD, dayKey, skill, grade, level, activeSkills, ensure, onAnswer, check, graduate, parentSetGrade, mileReward, tick, flush, day, checkMastery };
+})();
+if (typeof module !== 'undefined') module.exports = Progress;
 
 /* =====================================================================
    DRAWING — every sprite is drawn with code (no image files)
@@ -1513,6 +1736,15 @@ function drawHat(c, hat, s, hy0, col, t) {
       ell(c, s * 0.15, top + s * 0.07, s * 0.16, s * 0.04, shade(col, -0.3));
       circ(c, 0, top - s * 0.1, s * 0.022, shade(col, 0.4));
       c.fillStyle = '#fff'; c.font = `bold ${Math.max(6, s * 0.1)}px sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('N', -s * 0.02, top - s * 0.01);
+      break; }
+    case 'grad': { // mortarboard with a swinging gold tassel
+      c.beginPath(); c.ellipse(0, top + s * 0.07, s * 0.2, s * 0.16, 0, Math.PI, TAU); c.fillStyle = '#1f1f2b'; c.fill();
+      c.beginPath(); c.moveTo(-s * 0.32, top - s * 0.05); c.lineTo(0, top - s * 0.15); c.lineTo(s * 0.32, top - s * 0.05); c.lineTo(0, top + s * 0.05); c.closePath();
+      c.fillStyle = '#2b2b3d'; c.fill(); c.strokeStyle = '#4a4a66'; c.lineWidth = Math.max(1, s * 0.012); c.stroke();
+      const sw = Math.sin((t || 0) * 3) * s * 0.015;
+      c.strokeStyle = '#ffd34d'; c.lineWidth = Math.max(1, s * 0.016); c.lineCap = 'round'; c.beginPath(); c.moveTo(0, top - s * 0.05); c.lineTo(s * 0.22, top - s * 0.02); c.lineTo(s * 0.23 + sw, top + s * 0.1); c.stroke();
+      c.fillStyle = '#ffd34d'; c.beginPath(); c.moveTo(s * 0.205 + sw, top + s * 0.09); c.lineTo(s * 0.255 + sw, top + s * 0.09); c.lineTo(s * 0.245 + sw, top + s * 0.17); c.lineTo(s * 0.215 + sw, top + s * 0.17); c.closePath(); c.fill();
+      circ(c, 0, top - s * 0.05, s * 0.022, '#ffd34d');
       break; }
     case 'tophat': {
       ell(c, 0, top + s * 0.03, s * 0.25, s * 0.06, '#1d1d24');
@@ -3881,6 +4113,8 @@ const World = {
     this.t += dt; const p = this.player, prof = Game.profile;
     if (this.cooldown > 0) this.cooldown -= dt;
     if (this.lockedT > 0) this.lockedT -= dt;
+    // milestone and graduation moments wait for a calm moment on the map
+    if (!p.moving && !this.frozen() && Celebrate.waiting(prof)) { this.celebT = (this.celebT || 0) + dt; if (this.celebT > 0.7) { this.celebT = 0; Celebrate.run(); } } else this.celebT = 0;
     if (p.moving) {
       p.mt += dt * WALK_SPEED; p.walkT += dt;
       if (p.mt >= 1) { p.moving = false; p.x = p.toX; p.y = p.toY; p.px = p.x * TS; p.py = p.y * TS; prof.pos = [p.x, p.y]; this.onArrive(); }
@@ -4216,7 +4450,7 @@ const Battle = {
     const p = Game.profile, sp = SPECIES[o.species], st = foeStats(o.species, o.level);
     this.foe = { id: o.species, sp, lvl: o.level, hp: st.hp, max: st.hp, atk: st.atk, el: sp.final ? pick(EL_ORDER) : sp.el, boss: !!o.boss, mon: o.mon, name: sp.name };
     const buddy = p.pets.find(x => x.uid === p.buddy); this.pet = buddy ? { sp: buddy.sp, name: petName(buddy), stage: petStage(buddy) } : null;
-    this.streak = 0; this.turn = 0; this.answerXP = 0; this.theme = World.map.def.theme; this.proj = null; this.rings = []; this.ranks0 = Board.snapshot(p);
+    this.streak = 0; this.turn = 0; this.answerXP = 0; this.theme = World.map.def.theme; this.proj = null; this.rings = []; this.ranks0 = Board.snapshot(p); this.gp0 = Progress.grade(p);
     this.fx = { foeX: 0, foeY: 0, foeShake: 0, foeFlash: 0, foeAlpha: 1, foeScale: 1, meShake: 0, meFlash: 0, meCast: 0, meGlow: 0, meRot: 0, meHurt: 0, petX: 0, petY: 0, dim: 0, shake: 0, enter: 0, flash: 0 };
     FX.clear(); Sound.play('encounter');
     await UI.flash();
@@ -4316,8 +4550,11 @@ const Battle = {
     const canBefriend = !f.boss && !p.pets.some(x => x.sp === f.id);
     const bud = p.pets.find(x => x.uid === p.buddy), nx = bud && nextEvo(bud);
     const evoHint = nx && p.gold >= nx.cost && goldBefore < nx.cost ? petName(bud) : null;
+    const g1 = Progress.grade(p), g0 = this.gp0; let gradeRow = null;
+    if (p.prog.pending.some(e => e.type === 'grad' && e.g === p.grade)) gradeRow = { big: true, text: `🎓 You mastered every ${GRADE_NAME(p.grade)} skill!` };
+    else if (g0 && g0.g === g1.g && g1.shown > g0.shown) gradeRow = { text: `🎓 ${GRADE_NAME(p.grade)}: ${g0.shown}% → ${g1.shown}%` };
     Game.save();
-    const choice = await BUI.victory({ xp, gold, drop, crystal, ups, quests, canBefriend, foe: f, evoHint });
+    const choice = await BUI.victory({ xp, gold, drop, crystal, ups, quests, canBefriend, foe: f, evoHint, gradeRow });
     if (choice === 'befriend') await this.befriend();
     if (final) { this.end('win'); await Screens.finale(); return; }
     this.end('win');
@@ -4618,6 +4855,7 @@ const BUI = {
       for (const L of v.ups.levels) rows.push(el('div', { class: 'v-row big' }, `🎉 LEVEL UP! You're level ${L}!`));
       for (const s of v.ups.spells) rows.push(el('div', { class: 'v-row' }, `✨ New spell: ${ELEMENTS[s.el].icon} ${s.name}`));
       if (v.crystal) { const C = CRYSTALS[v.crystal]; rows.push(el('div', { class: 'v-row big' }, `💎 You got the ${C.name}! A new portal opened in the village.`)); }
+      if (v.gradeRow) rows.push(el('div', { class: 'v-row' + (v.gradeRow.big ? ' big' : '') }, v.gradeRow.text));
       if (v.evoHint) rows.push(el('div', { class: 'v-row big' }, `✨ You have enough gold to evolve ${v.evoHint}! Open 🐾 Pets.`));
       for (const q of v.quests) rows.push(el('div', { class: 'v-row' }, `📜 Quest complete: ${q.title}${q.reward && q.reward.gold ? ` (+${q.reward.gold} gold)` : ''}`));
       const btns = el('div', { class: 'v-btns' });
@@ -4655,6 +4893,7 @@ const HUD = {
   init() {
     document.querySelectorAll('#hud [data-act]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); Sound.init(); Sound.play('click'); if (World.busy || Dialog.open) return; Screens[b.dataset.act](); }));
     $('#hud-quest').addEventListener('click', e => { e.stopPropagation(); if (!World.busy && !Dialog.open) Screens.quests(); });
+    $('#hud-grade').addEventListener('click', e => { e.stopPropagation(); Sound.init(); Sound.play('click'); if (!World.busy && !Dialog.open) Screens.myGrade(); });
   },
   show() { $('#hud').classList.remove('hide'); this.refresh(); },
   hide() { $('#hud').classList.add('hide'); },
@@ -4671,6 +4910,7 @@ const HUD = {
     const q = QUESTS[p.quest];
     let prog = ''; if (q.type === 'wins') prog = ` (${Math.min(q.count, p.zoneWins[q.zone] || 0)}/${q.count})`;
     $('#hud-quest').innerHTML = `<span>📜</span> ${esc(q.title)}${prog}`;
+    if (p.prog) { const r = Progress.grade(p); $('#hud-grade').innerHTML = `<span>🎓</span> ${esc(GRADE_NAME(p.grade))}<span class="hg-bar"><i style="width:${r.shown}%"></i></span><b>${r.shown}%</b>`; }
     const key = JSON.stringify(p.look);
     if (key !== this.faceKey) { this.faceKey = key; drawFace($('#hud-face'), (c, w, h) => { c.beginPath(); c.arc(w / 2, h / 2, w / 2, 0, TAU); c.clip(); c.fillStyle = shade(p.look.robe, 0.55); c.fillRect(0, 0, w, h); drawWizard(c, w / 2, h * 1.55, w * 1.5, p.look, { noShadow: true }); }); }
   },
@@ -4797,11 +5037,11 @@ const Screens = {
     const gear = (list, slot, info, iconFn) => { for (const g of list) {
       const owned = p.owned[slot].includes(g.id), eq = p.equip[slot] === g.id, lock = (g.lvl || 1) > p.level;
       const btn = eq ? el('button', { class: 'btn small ghost', disabled: true }, 'Equipped ✓') : owned ? el('button', { class: 'btn small', onclick: () => { p.equip[slot] = g.id; if (slot === 'hat') p.look.hat = g.id; if (slot === 'robe') p.hp = Math.min(p.hp, Game.maxHP()); Sound.play('click'); Game.save(); this.shop(tab); } }, 'Equip')
-        : lock ? el('button', { class: 'btn small ghost', disabled: true }, `🔒 Level ${g.lvl}`) : el('button', { class: 'btn small', onclick: () => buy(g.price, () => { p.owned[slot].push(g.id); p.equip[slot] = g.id; if (slot === 'hat') p.look.hat = g.id; }) }, `Buy · 🪙${g.price}`);
+        : g.earn ? el('button', { class: 'btn small ghost', disabled: true }, '🎓 Graduate a grade') : lock ? el('button', { class: 'btn small ghost', disabled: true }, `🔒 Level ${g.lvl}`) : el('button', { class: 'btn small', onclick: () => buy(g.price, () => { p.owned[slot].push(g.id); p.equip[slot] = g.id; if (slot === 'hat') p.look.hat = g.id; }) }, `Buy · 🪙${g.price}`);
       grid.append(item(iconFn(g), g.name, info(g), btn)); } };
     if (tab === 'wands') gear(WANDS, 'wand', g => `+${Math.round((g.mult - 1) * 100)}% spell power`, g => this.faceCanvas(44, (c, w, h) => { c.strokeStyle = '#7a4f2a'; c.lineWidth = w * 0.07; c.lineCap = 'round'; c.beginPath(); c.moveTo(w * 0.25, h * 0.8); c.lineTo(w * 0.7, h * 0.3); c.stroke(); c.shadowColor = g.tip; c.shadowBlur = 12; circ(c, w * 0.72, h * 0.27, w * 0.09, g.tip); }));
     if (tab === 'robes') gear(ROBES, 'robe', g => (g.hp ? `+${g.hp} max HP` : 'Basic robe'), g => this.faceCanvas(44, (c, w, h) => drawWizard(c, w / 2, h * 1.25, h * 1.3, Object.assign({}, p.look, { hat: 'none' }), { trim: g.trim, noShadow: true })));
-    if (tab === 'hats') gear(HATS, 'hat', g => (g.price ? 'Looks awesome' : 'Free'), g => this.faceCanvas(44, (c, w, h) => drawWizard(c, w / 2, h * 1.55, h * 1.6, Object.assign({}, p.look, { hat: g.id }), { noShadow: true })));
+    if (tab === 'hats') gear(HATS, 'hat', g => (g.earn ? 'Earned by graduating a grade' : g.price ? 'Looks awesome' : 'Free'), g => this.faceCanvas(44, (c, w, h) => drawWizard(c, w / 2, h * 1.55, h * 1.6, Object.assign({}, p.look, { hat: g.id }), { noShadow: true })));
     this.show(this.card(`Penny's Shop`, el('div', {}, el('div', { class: 'goldline' }, `🪙 ${p.gold} gold`), tabs, grid), { cls: 'wide' }));
   },
 
@@ -4939,6 +5179,7 @@ const Screens = {
   menu() {
     const snd = el('button', { class: 'btn ghost', onclick: () => { Sound.on = !Sound.on; Store.data.sound = Sound.on; Store.save(); snd.textContent = Sound.on ? '🔊 Sound: On' : '🔇 Sound: Off'; } }, Sound.on ? '🔊 Sound: On' : '🔇 Sound: Off');
     this.show(this.card('⚙️ Menu', el('div', { class: 'menu-list' }, snd,
+      el('button', { class: 'btn ghost', onclick: () => this.myGrade() }, '🎓 My grade'),
       el('button', { class: 'btn ghost', onclick: () => this.leaderboard() }, '🏆 Leaderboard'),
       el('button', { class: 'btn ghost', onclick: () => this.howto() }, '❓ How to play'),
       el('button', { class: 'btn ghost', onclick: () => this.parentGate() }, '👪 Parent Corner'),
@@ -4971,56 +5212,6 @@ const Screens = {
     inp.addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
     this.show(this.card('👪 Parent Corner', el('div', { class: 'gate' }, msg, inp, el('button', { class: 'btn', onclick: go }, 'Open')), { onClose: () => (Game.profile ? this.close() : this.title()) }));
     setTimeout(() => inp.focus(), 50);
-  },
-  parent(selId) {
-    $('#screen').classList.remove('title-mode');
-    const profs = Object.values(Store.data.profiles);
-    const back = () => (Game.profile ? this.close() : this.title());
-    if (!profs.length) { this.show(this.card('👪 Parent Corner', el('p', {}, 'No wizards yet. Create one from the title screen first!'), { onClose: back })); return; }
-    const p = Store.data.profiles[selId] || Game.profile || profs[0];
-    const tabs = el('div', { class: 'tabs' }, ...profs.map(x => el('button', { class: 'tab' + (x.id === p.id ? ' on' : ''), onclick: () => this.parent(x.id) }, x.name)));
-    const acc = p.stats.q ? Math.round(p.stats.c / p.stats.q * 100) : 0, recent = p.stats.recent.length ? Math.round(p.stats.recent.reduce((a, b) => a + b, 0) / p.stats.recent.length * 100) : 0;
-    const mins = Math.round((p.stats.time || 0) / 60);
-    const sum = el('div', { class: 'statgrid' },
-      el('div', {}, el('b', {}, 'Questions'), p.stats.q), el('div', {}, el('b', {}, 'Accuracy'), `${acc}%`), el('div', {}, el('b', {}, 'Last 50'), `${recent}%`),
-      el('div', {}, el('b', {}, 'Time played'), mins < 60 ? `${mins} min` : `${(mins / 60).toFixed(1)} hr`), el('div', {}, el('b', {}, 'Level'), p.level), el('div', {}, el('b', {}, 'Battles won'), p.stats.wins));
-    const save = () => { Store.save(); };
-    const gradeSel = el('select', { class: 'txt', onchange: e => { p.grade = +e.target.value; save(); this.parent(p.id); } }, ...[1, 2, 3, 4, 5, 6, 7, 8].map(g => el('option', { value: g, selected: g === p.grade ? true : null }, MathEngine.GRADE_NAMES[g])));
-    const toggle = (label, on, fn) => el('label', { class: 'toggle' }, el('input', { type: 'checkbox', checked: on ? true : null, onchange: e => { fn(e.target.checked); save(); } }), el('span', {}, label));
-    const ansSel = el('select', { class: 'txt', onchange: e => { p.settings.answer = e.target.value; save(); } }, el('option', { value: 'choices', selected: p.settings.answer !== 'typed' ? true : null }, 'Multiple choice'), el('option', { value: 'typed', selected: p.settings.answer === 'typed' ? true : null }, 'Type the answer (number pad)'));
-    const focus = (p.settings.focus[p.grade] || []).slice();
-    const skills = el('div', { class: 'skills' });
-    for (const id of MathEngine.GRADES[p.grade]) {
-      const sk = MathEngine.SKILLS[id], s = p.stats.skills[id], a = s ? s.a : 0, pc = s && s.a ? Math.round(s.c / s.a * 100) : null;
-      const lvl = !s ? '—' : s.d < 0.34 ? 'Easy' : s.d < 0.67 ? 'Medium' : 'Hard';
-      skills.append(el('div', { class: 'skill' },
-        el('label', { class: 'toggle' }, el('input', { type: 'checkbox', checked: !focus.length || focus.includes(id) ? true : null, onchange: e => {
-          const all = MathEngine.GRADES[p.grade]; let cur = p.settings.focus[p.grade] && p.settings.focus[p.grade].length ? p.settings.focus[p.grade].slice() : all.slice();
-          if (e.target.checked) { if (!cur.includes(id)) cur.push(id); } else cur = cur.filter(x => x !== id);
-          if (!cur.length) { e.target.checked = true; UI.toast('Keep at least one skill turned on.'); return; }
-          p.settings.focus[p.grade] = cur.length === all.length ? [] : cur; save(); } }), el('span', {}, sk.name)),
-        el('div', { class: 'sk-bar' }, el('i', { style: { width: (pc || 0) + '%', background: pc == null ? 'transparent' : pc >= 80 ? '#2ecc71' : pc >= 60 ? '#f1c40f' : '#e67e22' } })),
-        el('div', { class: 'sk-num' }, a ? `${pc}% of ${a}` : 'not yet'), el('div', { class: 'sk-lvl' }, lvl)));
-    }
-    let delArmed = false;
-    const del = el('button', { class: 'btn danger small', onclick: () => { if (!delArmed) { delArmed = true; del.textContent = 'Tap again to delete forever'; return; }
-      delete Store.data.profiles[p.id]; if (Game.profile && Game.profile.id === p.id) Game.profile = null; Store.save(); UI.toast(`${p.name} was deleted.`); this.title(); } }, `Delete ${p.name}'s wizard`);
-    const pinIn = el('input', { class: 'txt pin', type: 'password', inputmode: 'numeric', maxlength: 6, placeholder: Store.data.pin ? 'New PIN' : '4–6 digits' });
-    const pinRow = el('div', { class: 'row' }, pinIn,
-      el('button', { class: 'btn small', onclick: () => { const v = pinIn.value.trim(); if (!/^\d{4,6}$/.test(v)) { UI.toast('Use 4 to 6 digits.'); return; } Store.data.pin = v; Store.save(); UI.toast('Parent PIN saved.'); pinIn.value = ''; } }, Store.data.pin ? 'Change PIN' : 'Set PIN'),
-      Store.data.pin ? el('button', { class: 'btn small ghost', onclick: () => { Store.data.pin = null; Store.save(); UI.toast('PIN removed.'); this.parent(p.id); } }, 'Remove PIN') : null);
-    const body = el('div', { class: 'parent' }, tabs, sum,
-      el('h3', {}, 'Settings'),
-      el('div', { class: 'setrow' }, el('span', {}, 'Math grade'), gradeSel),
-      el('div', { class: 'setrow' }, el('span', {}, 'Answers'), ansSel),
-      toggle('⚡ Quick Cast bonus for fast answers (turn off if timing is stressful)', p.settings.quick !== false, v => p.settings.quick = v),
-      toggle('Mix in some review from the grade below', p.settings.review !== false, v => p.settings.review = v),
-      el('h3', {}, `Skills practiced (${MathEngine.GRADE_NAMES[p.grade]})`),
-      el('p', { class: 'muted' }, 'Uncheck a skill to skip it. Difficulty adjusts on its own: right answers make it harder, misses make it easier.'), skills,
-      el('h3', {}, 'Parent PIN'), el('p', { class: 'muted' }, 'Optional. Locks this Parent Corner so the grade can\'t be changed without it.'), pinRow,
-      el('h3', {}, 'Danger zone'), del,
-      el('p', { class: 'muted small' }, 'Progress is saved in this browser on this device.'));
-    this.show(this.card('👪 Parent Corner', body, { cls: 'wide', onClose: back }));
   },
 
   /* ---------- finale ---------- */
@@ -5143,6 +5334,369 @@ Object.assign(Screens, {
 });
 
 /* =====================================================================
+   GRADE PROGRESS UI — HUD chip, My Grade, milestone and graduation
+   celebrations, and the Parent Corner with progress-over-time charts
+   ===================================================================== */
+const GRADE_NAME = g => MathEngine.GRADE_NAMES[g];
+const ORD = g => GRADE_NAME(g).split(' ')[0];
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const fmtDate = d => `${MONTHS[d.getMonth()]} ${d.getDate()}`;
+const levelText = lvl => { const g = Math.floor(lvl + 1e-9), pct = Math.round((lvl - g) * 100); return g > Progress.TOP_GRADE ? 'Math Master' : `${GRADE_NAME(g)} · ${pct}%`; };
+
+/* ---------------- confetti and fireworks for the celebration cards ---------------- */
+function confettiTick(cv, o = {}) {
+  const c = cv.getContext('2d'), W = cv.width, H = cv.height, parts = [], cols = ['#ffe066', '#ff7eb6', '#8ff3ff', '#b9f6ca', '#ffffff', '#a29bfe'];
+  let t = 0, next = 0;
+  const burst = (x, y, n, v) => { for (let i = 0; i < n; i++) { const a = rand(0, TAU), sp = rand(v * 0.3, v); parts.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - v * 0.25, life: rand(1, 1.9), age: 0, s: rand(5, 10), col: pick(cols), rot: rand(0, TAU), vr: rand(-8, 8), star: Math.random() < 0.45 }); } };
+  return dt => {
+    t += dt; next -= dt;
+    if (next <= 0 && t < (o.dur || 1e9)) { next = o.every || 0.9; burst(rand(W * 0.15, W * 0.85), rand(H * 0.12, H * 0.45), o.n || 34, o.v || 360); if (o.sound) Sound.play('pop'); }
+    if (o.rain && Math.random() < 0.6) parts.push({ x: rand(0, W), y: -10, vx: rand(-40, 40), vy: rand(70, 160), life: 5, age: 0, s: rand(5, 9), col: pick(cols), rot: rand(0, TAU), vr: rand(-6, 6), star: false });
+    c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, W, H);
+    if (o.draw) o.draw(c, t, W, H);
+    for (let i = parts.length - 1; i >= 0; i--) {
+      const q = parts[i]; q.age += dt; if (q.age > q.life || q.y > H + 20) { parts.splice(i, 1); continue; }
+      q.x += q.vx * dt; q.y += q.vy * dt; q.vy += (q.star ? 260 : 120) * dt; q.vx *= 0.99; q.rot += q.vr * dt;
+      c.globalAlpha = Math.min(1, 2.2 * (1 - q.age / q.life)); c.fillStyle = q.col;
+      if (q.star) { star(c, q.x, q.y, q.s, q.s * 0.45, 5); c.fill(); }
+      else { c.save(); c.translate(q.x, q.y); c.rotate(q.rot); c.fillRect(-q.s / 2, -q.s / 4, q.s, q.s / 2); c.restore(); }
+    }
+    c.globalAlpha = 1;
+  };
+}
+
+/* ---------------- the queue of milestone and graduation moments ---------------- */
+const Celebrate = {
+  running: false,
+  waiting(p) { return !!(p && p.prog && p.flags && p.flags.met && (p.prog.pending.length || !p.prog.intro)); },
+  async run() {
+    const p = Game.profile;
+    if (!this.waiting(p) || this.running || Game.scene !== 'world' || World.busy || UI.blocking()) return;
+    this.running = true; World.busy = true; Input.clear();
+    try {
+      if (!p.prog.intro) { p.prog.intro = true; Game.save(); if (!p.prog.pending.length) await Screens.gradeIntro(); }
+      let bonus = 0; // gold from milestones passed in one go (only the biggest gets its own card)
+      while (p.prog.pending.length) {
+        const ev = p.prog.pending.shift();
+        if (ev.g !== p.grade) continue;
+        if (ev.type === 'mile' && p.prog.pending.some(x => x.g === ev.g && (x.type !== 'mile' || x.m > ev.m))) { bonus += Progress.mileReward(ev.m); continue; }
+        if (ev.type === 'mile') { const gold = Progress.mileReward(ev.m) + bonus; bonus = 0; p.gold += gold; Game.save(); await Screens.milestone(ev, gold); }
+        else if (ev.type === 'grad' && p.settings.autoGrade === false) await Screens.gradeReady(ev);
+        else if (ev.type === 'grad') { const r = Progress.graduate(p, ev); if (bonus) { p.gold += bonus; r.gold += bonus; bonus = 0; } Game.save(); await Screens.graduation(ev, r); }
+        else if (ev.type === 'ready') await Screens.gradeReady(ev);
+      }
+      if (bonus) p.gold += bonus;
+    } finally { this.running = false; World.busy = false; if (Screens.open) Screens.close(); HUD.refresh(); Game.save(); }
+  },
+};
+
+/* ---------------- charts for the Parent Corner ---------------- */
+const ParentCharts = {
+  COL: { line: '#338ced', hover: '#6aabf1', grid: 'rgba(255,255,255,0.10)', text: 'rgba(255,255,255,0.68)', surface: '#2a2258', cross: 'rgba(255,255,255,0.35)' },
+  // one slot per day (last 14 days) or per week (last 8 weeks, starting Mondays)
+  slots(p, range) {
+    const key = Progress.dayKey, days = p.daily || [], today = new Date(); today.setHours(12, 0, 0, 0);
+    const lvlEnd = e => e.g + Math.min(1, e.gp || 0), out = [];
+    if (range === 'weeks') {
+      const mon = new Date(today); mon.setDate(mon.getDate() - ((mon.getDay() + 6) % 7));
+      for (let w = 7; w >= 0; w--) { const a = new Date(mon); a.setDate(a.getDate() - 7 * w); const b = new Date(a); b.setDate(b.getDate() + 6);
+        out.push({ from: key(a), to: key(b), label: `${a.getMonth() + 1}/${a.getDate()}`, long: w === 0 ? 'This week' : `Week of ${fmtDate(a)}` }); }
+    } else {
+      for (let i = 13; i >= 0; i--) { const d = new Date(today); d.setDate(d.getDate() - i);
+        out.push({ from: key(d), to: key(d), label: i === 0 ? 'Today' : `${d.getMonth() + 1}/${d.getDate()}`, long: i === 0 ? `Today, ${fmtDate(d)}` : `${WEEKDAYS[d.getDay()]}, ${fmtDate(d)}` }); }
+    }
+    let lvl = null;
+    for (const e of days) if (e.d < out[0].from) lvl = lvlEnd(e);
+    for (const s of out) {
+      const es = days.filter(e => e.d >= s.from && e.d <= s.to);
+      s.q = es.reduce((a, e) => a + e.q, 0); s.c = es.reduce((a, e) => a + e.c, 0); s.min = es.reduce((a, e) => a + e.t, 0) / 60;
+      s.acc = s.q ? s.c / s.q : null; s.played = s.q > 0 || s.min >= 1;
+      if (es.length) lvl = lvlEnd(es[es.length - 1]);
+      s.lvl = lvl;
+    }
+    return out;
+  },
+  week(p) { // this week (Monday to today) against last week
+    const key = Progress.dayKey, days = p.daily || [], mon = new Date(); mon.setHours(12, 0, 0, 0); mon.setDate(mon.getDate() - ((mon.getDay() + 6) % 7));
+    const lastMon = new Date(mon); lastMon.setDate(lastMon.getDate() - 7);
+    const sum = (a, b) => { const es = days.filter(e => e.d >= a && e.d < b); return { min: es.reduce((x, e) => x + e.t, 0) / 60, q: es.reduce((x, e) => x + e.q, 0), c: es.reduce((x, e) => x + e.c, 0), es }; };
+    const cur = sum(key(mon), '9999'), prev = sum(key(lastMon), key(mon));
+    const before = days.filter(e => e.d < key(mon)), first = cur.es[0];
+    const startLvl = before.length ? before[before.length - 1].g + before[before.length - 1].gp : first ? (first.g0 != null ? first.g0 + first.gp0 : first.g + first.gp) : null;
+    const nowLvl = days.length ? days[days.length - 1].g + days[days.length - 1].gp : null;
+    return { cur, prev, gain: startLvl != null && nowLvl != null ? nowLvl - startLvl : null, hasPrev: prev.es.length > 0 };
+  },
+  draw(cv, slots, kind, hover) {
+    const C = this.COL, dpr = Math.min(2, window.devicePixelRatio || 1), W = cv.clientWidth || 320, H = cv.clientHeight || 120;
+    if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
+    const c = cv.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, W, H);
+    const L = 50, R = 10, T = 10, B = 22, pw = W - L - R, ph = H - T - B, n = slots.length, sw = pw / n, X = i => L + sw * (i + 0.5);
+    let y0 = 0, y1 = 1, ticks;
+    if (kind === 'lvl') {
+      const vals = slots.map(s => s.lvl).filter(v => v != null), lo = vals.length ? Math.floor(Math.min(...vals) + 1e-9) : 1;
+      const hi = vals.length ? Math.max(lo + 1, Math.ceil(Math.max(...vals) - 1e-9)) : 2; y0 = lo; y1 = hi;
+      ticks = []; const step = hi - lo > 4 ? 2 : 1; for (let g = lo; g <= hi; g += step) ticks.push({ v: g, t: g > Progress.TOP_GRADE ? 'Master' : ORD(g) });
+      if (hi - lo === 1) ticks.push({ v: lo + 0.5, t: '' });
+    } else if (kind === 'min') {
+      const mx = Math.max(5, ...slots.map(s => s.min)); y1 = [4, 10, 20, 30, 40, 60, 80, 120, 160, 240, 300, 400, 600].find(v => v >= mx) || Math.ceil(mx / 120) * 120;
+      ticks = [{ v: 0, t: '0' }, { v: y1 / 2, t: String(Math.round(y1 / 2)) }, { v: y1, t: `${y1} min` }];
+    } else ticks = [{ v: 0, t: '0%' }, { v: 0.5, t: '50%' }, { v: 1, t: '100%' }];
+    const Y = v => T + ph - (v - y0) / (y1 - y0) * ph;
+    c.lineWidth = 1; c.font = '700 11px Nunito, sans-serif'; c.textAlign = 'right'; c.textBaseline = 'middle';
+    for (const tk of ticks) { const y = Math.round(Y(tk.v)) + 0.5; c.strokeStyle = C.grid; c.beginPath(); c.moveTo(L, y); c.lineTo(W - R, y); c.stroke(); if (tk.t) { c.fillStyle = C.text; c.fillText(tk.t, L - 6, y); } }
+    c.textAlign = 'center'; c.textBaseline = 'top'; c.fillStyle = C.text;
+    const every = Math.max(1, Math.ceil(n / Math.max(1, Math.floor(pw / 52))));
+    slots.forEach((s, i) => { if ((n - 1 - i) % every === 0) c.fillText(s.label, X(i), H - B + 6); });
+    if (hover != null) { const x = Math.round(X(hover)) + 0.5; c.strokeStyle = C.cross; c.beginPath(); c.moveTo(x, T); c.lineTo(x, T + ph); c.stroke(); }
+    if (kind === 'min') {
+      const bw = Math.min(24, sw * 0.62);
+      slots.forEach((s, i) => {
+        if (!(s.min > 0.05)) return; const x = X(i) - bw / 2, y = Y(s.min), h = Math.max(1.5, Y(0) - y), r = Math.min(4, bw / 2, h);
+        c.fillStyle = hover === i ? C.hover : C.line; c.beginPath(); c.moveTo(x, y + h); c.lineTo(x, y + h - h + r); c.quadraticCurveTo(x, y + h - h, x + r, y + h - h); c.lineTo(x + bw - r, y + h - h); c.quadraticCurveTo(x + bw, y + h - h, x + bw, y + h - h + r); c.lineTo(x + bw, y + h); c.closePath(); c.fill();
+      });
+      return;
+    }
+    const key = kind === 'lvl' ? 'lvl' : 'acc', pts = slots.map((s, i) => (s[key] == null || (kind === 'acc' && !s.played) ? null : { x: X(i), y: Y(Math.min(y1, s[key])), i, s }));
+    c.strokeStyle = C.line; c.lineWidth = 2; c.lineJoin = 'round'; c.lineCap = 'round'; c.beginPath(); let on = false;
+    for (const pt of pts) { if (!pt) continue; if (!on) { c.moveTo(pt.x, pt.y); on = true; } else c.lineTo(pt.x, pt.y); }
+    c.stroke();
+    for (const pt of pts) {
+      if (!pt || (!pt.s.played && pt.i !== hover)) continue;
+      const r = pt.i === hover ? 5.5 : 4; c.beginPath(); c.arc(pt.x, pt.y, r + 2, 0, TAU); c.fillStyle = C.surface; c.fill();
+      c.beginPath(); c.arc(pt.x, pt.y, r, 0, TAU); c.fillStyle = pt.i === hover ? C.hover : C.line; c.fill();
+    }
+  },
+  // the "Progress over time" block: range switch, this-week tiles, three charts with one shared readout, and a table
+  section(p, range, onRange) {
+    const slots = this.slots(p, range), wk = this.week(p), name = p.name;
+    const rangeRow = el('div', { class: 'ts-range' }, ...[['days', 'Last 2 weeks'], ['weeks', 'Last 8 weeks']].map(([k, t]) => el('button', { class: 'tab' + (k === range ? ' on' : ''), onclick: () => { Sound.play('click'); onRange(k); } }, t)));
+    const delta = (a, b, unit) => { if (!wk.hasPrev) return null; const d = Math.round(a - b); return el('small', { class: 'ts-delta' }, `${d > 0 ? '+' : d < 0 ? '−' : '±'}${Math.abs(d)}${unit} vs last week`); };
+    const gainTxt = wk.gain == null || !wk.cur.q ? '—' : wk.gain >= 0.995 ? `+${wk.gain.toFixed(1)} grades` : `${wk.gain >= 0 ? '+' : '−'}${Math.abs(Math.round(wk.gain * 100))}% of a grade`;
+    const tiles = el('div', { class: 'statgrid ts-tiles' },
+      el('div', {}, el('b', {}, 'Minutes this week'), Math.round(wk.cur.min), delta(wk.cur.min, wk.prev.min, ' min')),
+      el('div', {}, el('b', {}, 'Questions this week'), wk.cur.q, delta(wk.cur.q, wk.prev.q, '')),
+      el('div', {}, el('b', {}, 'Right this week'), wk.cur.q ? `${Math.round(wk.cur.c / wk.cur.q * 100)}%` : '—'),
+      el('div', {}, el('b', {}, 'Grade progress this week'), gainTxt));
+    const charts = [['lvl', 'Math level', 'Grade plus how far through it, at the end of each day played'], ['min', 'Minutes played', null], ['acc', 'Questions answered right', null]];
+    const tip = el('div', { class: 'ts-tip hide', role: 'status' });
+    const box = el('div', { class: 'ts' }, tip);
+    const cvs = charts.map(([kind, title, sub]) => {
+      const cv = el('canvas', { class: 'ts-cv', tabindex: 0, 'aria-label': `${title} chart. Use the arrow keys to read each ${range === 'weeks' ? 'week' : 'day'}.` });
+      box.append(el('div', { class: 'ts-chart' }, el('div', { class: 'ts-title' }, title, sub ? el('small', {}, sub) : null), cv));
+      return { cv, kind };
+    });
+    let hover = null;
+    const render = () => cvs.forEach(({ cv, kind }) => this.draw(cv, slots, kind, hover));
+    const show = (i, cv) => {
+      hover = i; render(); if (i == null) { tip.classList.add('hide'); return; }
+      const s = slots[i]; tip.innerHTML = '';
+      const row = (v, l) => el('div', { class: 'tt-row' }, el('b', {}, v), el('span', {}, l));
+      tip.append(el('div', { class: 'tt-head', text: s.long }),
+        row(`${Math.round(s.min)} min`, 'played'), row(String(s.q), s.q === 1 ? 'question' : 'questions'),
+        row(s.acc == null ? '—' : `${Math.round(s.acc * 100)}%`, 'right'), row(s.lvl == null ? '—' : levelText(s.lvl), 'math level'));
+      tip.classList.remove('hide');
+      // sit beside the crosshair, inside the chart that was touched, so it never covers another chart
+      const bw = box.clientWidth, x = cv.offsetLeft + 50 + (cv.clientWidth - 60) * (i + 0.5) / slots.length, tw = tip.offsetWidth;
+      tip.style.left = (x + 14 + tw <= bw ? x + 14 : Math.max(0, x - 14 - tw)) + 'px'; tip.style.top = (cv.offsetTop + 4) + 'px';
+    };
+    const idxAt = (cv, clientX) => { const r = cv.getBoundingClientRect(), pw = r.width - 60; return clamp(Math.floor((clientX - r.left - 50) / pw * slots.length), 0, slots.length - 1); };
+    for (const { cv } of cvs) {
+      cv.addEventListener('pointermove', e => show(idxAt(cv, e.clientX), cv));
+      cv.addEventListener('pointerdown', e => show(idxAt(cv, e.clientX), cv));
+      cv.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') show(null); });
+      cv.addEventListener('focus', () => { let i = slots.length - 1; while (i > 0 && !slots[i].played) i--; show(i, cv); });
+      cv.addEventListener('blur', () => show(null));
+      cv.addEventListener('keydown', e => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); show(clamp((hover == null ? slots.length - 1 : hover) + (e.key === 'ArrowLeft' ? -1 : 1), 0, slots.length - 1), cv); } else if (e.key === 'Escape') show(null); });
+    }
+    const playedDays = (p.daily || []).filter(e => e.q > 0 || e.t >= 60).length;
+    const empty = playedDays < 3 ? el('p', { class: 'muted small' }, `Tracking began ${p.daily && p.daily.length ? fmtDate(new Date(p.daily[0].d + 'T12:00')) : 'today'}. The charts fill in a little more each day ${name} plays.`) : null;
+    const rows = slots.filter(s => s.played);
+    const table = el('details', { class: 'ts-table' }, el('summary', {}, 'Show the numbers as a table'),
+      rows.length ? el('table', {}, el('thead', {}, el('tr', {}, ...[range === 'weeks' ? 'Week' : 'Day', 'Minutes', 'Questions', 'Right', 'Math level'].map(h => el('th', { text: h })))),
+        el('tbody', {}, ...rows.slice().reverse().map(s => el('tr', {}, el('td', { text: s.long }), el('td', { text: String(Math.round(s.min)) }), el('td', { text: String(s.q) }), el('td', { text: s.acc == null ? '—' : `${Math.round(s.acc * 100)}%` }), el('td', { text: s.lvl == null ? '—' : levelText(s.lvl) })))))
+        : el('p', { class: 'muted small' }, 'No play in this range yet.'));
+    const root = el('div', { class: 'ts-wrap' }, rangeRow, tiles, empty, box, table);
+    requestAnimationFrame(render);
+    return root;
+  },
+};
+
+/* ---------------- screens ---------------- */
+Object.assign(Screens, {
+  gradeBar(pct, o = {}) { // progress bar with 25 / 50 / 75% marks and a cap at the finish
+    const fill = el('i', { style: { width: (o.from != null ? o.from : pct) * 100 + '%' } });
+    const bar = el('div', { class: 'gbar' + (o.big ? ' big' : ''), role: 'progressbar', 'aria-valuemin': 0, 'aria-valuemax': 100, 'aria-valuenow': Math.floor(pct * 100) }, fill,
+      ...Progress.MILES.map(m => el('span', { class: 'gtick' + (pct * 100 >= m ? ' on' : ''), style: { left: m + '%' } })), el('span', { class: 'gcap' }, '🎓'));
+    if (o.from != null) setTimeout(() => { fill.style.width = pct * 100 + '%'; }, 250);
+    return bar;
+  },
+  gradeLine(p, r) {
+    if (r.done) return p.grade >= Progress.TOP_GRADE ? 'Every 8th grade skill is mastered!' : `Every skill is mastered! Next stop: ${GRADE_NAME(r.next)}.`;
+    const left = r.total - r.mastered;
+    return p.grade >= Progress.TOP_GRADE ? `Master ${left === 1 ? 'the last skill' : `all ${left} skills`} to become a Numbria Math Master!` : `Master ${left === r.total ? `all ${r.total}` : `the last ${left}`} skill${left === 1 ? '' : 's'} to graduate to ${GRADE_NAME(r.next)}!`;
+  },
+  myGrade() {
+    const p = Game.profile, r = Progress.grade(p);
+    const word = s => s.mastered ? 'Mastered! ⭐' : s.step === 'new' ? 'Not tried yet' : s.step === 'climb' ? 'Getting harder' : 'At Hard: keep it up!';
+    const list = el('div', { class: 'mg-skills' }, ...r.skills.map(s => el('div', { class: 'mg-skill' + (s.mastered ? ' done' : '') },
+      el('span', { class: 'mg-ic' }, s.mastered ? '✅' : s.step === 'new' ? '⬜' : '⏳'), el('span', { class: 'mg-name', text: s.name }), el('span', { class: 'mg-word' }, word(s)),
+      el('div', { class: 'sk-bar' }, el('i', { style: { width: Math.round(s.prog * 100) + '%' } })))));
+    const done = Object.keys(p.prog.grades).map(Number).filter(g => p.prog.grades[g].done).sort((a, b) => a - b);
+    this.show(this.card('🎓 My grade', el('div', { class: 'mygrade' },
+      el('div', { class: 'gp-top' }, el('b', {}, GRADE_NAME(p.grade)), el('span', { class: 'gp-pct' }, `${r.shown}%`)),
+      this.gradeBar(r.pct, { big: true }),
+      el('p', { class: 'gp-sub' }, this.gradeLine(p, r)),
+      el('h3', {}, `Skills · ${r.mastered} of ${r.total} mastered`), list,
+      el('p', { class: 'muted small' }, 'Right answers make the questions harder. Once a skill is at Hard, right answers fill its bar and misses take a little back. Fill every bar to graduate! You get gold at 25%, 50% and 75%.'),
+      done.length ? el('div', { class: 'mg-done' }, el('b', {}, 'Grades finished: '), ...done.map(g => el('span', { class: 'chip' }, `🎓 ${GRADE_NAME(g)}`))) : null)));
+  },
+  gradeIntro() {
+    return new Promise(res => {
+      const p = Game.profile, r = Progress.grade(p);
+      Sound.play('levelup');
+      const close = () => { Sound.play('click'); this.close(); res(); };
+      this.show(this.card('🎓 New: grade progress!', el('div', { class: 'gcard' },
+        el('p', { class: 'gc-big' }, `You're ${r.shown}% of the way through ${GRADE_NAME(p.grade)}!`),
+        this.gradeBar(r.pct, { big: true }),
+        el('p', {}, `${this.gradeLine(p, r)} You'll get gold at 25%, 50% and 75%, and a graduation party at 100%.`),
+        el('p', { class: 'muted small' }, 'Tap the 🎓 bar at the top of the screen any time to see your skills.'),
+        el('button', { class: 'btn big', onclick: close }, "Let's go! ✨")), { onClose: close }));
+    });
+  },
+  milestone(ev, gold) {
+    return new Promise(res => {
+      const p = Game.profile, r = Progress.grade(p), from = (ev.m - 25) / 100;
+      const title = ev.m === 50 ? `Halfway through ${GRADE_NAME(ev.g)}!` : ev.m === 75 ? `75% through ${GRADE_NAME(ev.g)}! Almost there!` : `25% through ${GRADE_NAME(ev.g)}!`;
+      const cv = el('canvas', { class: 'gc-confetti', width: 520, height: 150 });
+      this.ticks = [confettiTick(cv, { dur: 2.2, every: 0.7, n: 30, v: 300 })];
+      Sound.play('milestone');
+      const close = () => { Sound.play('click'); this.close(); res(); };
+      this.show(this.card('🎉 Milestone!', el('div', { class: 'gcard' }, cv,
+        el('p', { class: 'gc-big' }, title),
+        this.gradeBar(Math.max(r.pct, ev.m / 100), { big: true, from }),
+        el('p', {}, `🪙 +${gold} gold for reaching a milestone!`),
+        el('p', { class: 'muted' }, this.gradeLine(p, r)),
+        el('button', { class: 'btn big', onclick: close }, 'Keep going! ✨')), { onClose: close }), true);
+    });
+  },
+  graduation(ev, r) {
+    return new Promise(res => {
+      const p = Game.profile, look = Object.assign({}, p.look, { hat: 'grad' }), trim = byId(ROBES, p.equip.robe).trim;
+      const cv = el('canvas', { class: 'gc-stage', width: 560, height: 380 });
+      const drawStage = (c, t, W, H) => {
+        const g = c.createRadialGradient(W / 2, H * 0.55, 10, W / 2, H * 0.55, W * 0.6); g.addColorStop(0, 'rgba(255,224,102,0.45)'); g.addColorStop(1, 'rgba(255,224,102,0)'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+        c.save(); c.translate(W / 2, H * 0.55); c.rotate(t * 0.25); c.fillStyle = 'rgba(255,255,255,0.07)';
+        for (let i = 0; i < 12; i++) { c.rotate(TAU / 12); c.beginPath(); c.moveTo(0, 0); c.lineTo(W, -W * 0.09); c.lineTo(W, W * 0.09); c.closePath(); c.fill(); } c.restore();
+        const jump = Math.max(0, Math.sin(t * 3.2)) * H * 0.05;
+        drawWizard(c, W / 2, H * 0.93 - jump, H * 0.62, look, { t, trim });
+      };
+      this.ticks = [confettiTick(cv, { every: 0.75, n: 40, v: 380, rain: true, draw: drawStage, dur: 12 })];
+      Sound.play('graduate');
+      const done = () => { Sound.play('click'); this.close(); res(); };
+      const wear = r.firstCap && p.equip.hat !== 'grad' ? el('button', { class: 'btn big pink', onclick: () => { p.equip.hat = 'grad'; p.look.hat = 'grad'; Game.save(); HUD.faceKey = ''; done(); } }, 'Wear my cap! 🎓') : null;
+      const head = r.master ? '🏆 You mastered 8th grade!' : r.again ? `🎓 ${GRADE_NAME(ev.g)} is already mastered!` : `🎓 You graduated ${GRADE_NAME(ev.g)}!`;
+      const sub = r.master ? `${p.name}, you're a Numbria Math Master! Keep playing to stay sharp.` : `Welcome to ${GRADE_NAME(ev.to)}, ${p.name}!`;
+      this.show(this.card('🎉 Graduation day!', el('div', { class: 'gcard grad' }, cv,
+        el('p', { class: 'gc-big' }, head), el('p', { class: 'gc-sub' }, sub),
+        el('div', { class: 'gc-rewards' }, r.gold ? el('div', {}, `🪙 +${r.gold} gold`) : null, r.firstCap ? el('div', {}, '🎓 New hat: Graduation Cap!') : null),
+        el('div', { class: 'v-btns' }, wear, el('button', { class: 'btn big', onclick: done }, r.master ? 'Awesome! ✨' : "Let's go! ✨"))), { noClose: true }), true);
+    });
+  },
+  gradeReady(ev) {
+    return new Promise(res => {
+      Sound.play('levelup');
+      const close = () => { Sound.play('click'); this.close(); res(); };
+      this.show(this.card('🎓 Grade mastered!', el('div', { class: 'gcard' },
+        el('p', { class: 'gc-big' }, `You mastered every ${GRADE_NAME(ev.g)} skill!`), this.gradeBar(1, { big: true }),
+        el('p', {}, ev.g >= Progress.TOP_GRADE ? "That's the top grade in Numbria. Amazing!" : `Ask a grown-up to move you up to ${GRADE_NAME(ev.g + 1)} in the Parent Corner.`),
+        el('button', { class: 'btn big', onclick: close }, 'Okay! ✨')), { onClose: close }));
+    });
+  },
+
+  /* ---------- parent corner ---------- */
+  parent(selId, view) {
+    $('#screen').classList.remove('title-mode');
+    const profs = Object.values(Store.data.profiles);
+    const back = () => (Game.profile ? this.close() : this.title());
+    if (!profs.length) { this.show(this.card('👪 Parent Corner', el('p', {}, 'No wizards yet. Create one from the title screen first!'), { onClose: back })); return; }
+    const p = Store.data.profiles[selId] || Game.profile || profs[0];
+    Game.fix(p); // also starts progress tracking for saves made before it existed
+    if (!view || view.id !== p.id) view = { id: p.id, grade: p.grade, range: 'days' };
+    const again = v => { const sc = $('#screen').scrollTop; this.parent(p.id, Object.assign({}, view, v)); $('#screen').scrollTop = sc; };
+    const save = () => { Store.save(); };
+    const name = p.name, r = Progress.grade(p);
+    const tabs = el('div', { class: 'tabs' }, ...profs.map(x => el('button', { class: 'tab' + (x.id === p.id ? ' on' : ''), onclick: () => this.parent(x.id) }, x.name)));
+    const hero = el('div', { class: 'gp-hero' },
+      el('div', { class: 'gp-top' }, el('span', {}, el('b', {}, GRADE_NAME(p.grade)), el('small', {}, ' progress')), el('span', { class: 'gp-pct' }, `${r.shown}%`)),
+      this.gradeBar(r.pct, { big: true }),
+      el('div', { class: 'gp-sub' }, `${r.mastered} of ${r.total} skills mastered. `, r.done ? (p.settings.autoGrade !== false ? `${name} moves up after the next question.` : 'Ready for the next grade (automatic move-up is off).')
+        : p.grade >= Progress.TOP_GRADE ? 'This is the top grade.' : p.settings.autoGrade !== false ? `${name} moves up to ${GRADE_NAME(r.next)} automatically at 100%.` : 'Automatic move-up is off.'));
+    const acc = p.stats.q ? Math.round(p.stats.c / p.stats.q * 100) : 0, recent = p.stats.recent.length ? Math.round(p.stats.recent.reduce((a, b) => a + b, 0) / p.stats.recent.length * 100) : 0;
+    const mins = Math.round((p.stats.time || 0) / 60);
+    const sum = el('div', { class: 'statgrid' },
+      el('div', {}, el('b', {}, 'Questions'), p.stats.q), el('div', {}, el('b', {}, 'Accuracy'), `${acc}%`), el('div', {}, el('b', {}, 'Last 50'), `${recent}%`),
+      el('div', {}, el('b', {}, 'Time played'), mins < 60 ? `${mins} min` : `${(mins / 60).toFixed(1)} hr`), el('div', {}, el('b', {}, 'Game level'), p.level), el('div', {}, el('b', {}, 'Battles won'), p.stats.wins));
+    // skills, for any grade, without changing the player's grade
+    const vg = view.grade;
+    const chips = el('div', { class: 'gchips' }, ...[1, 2, 3, 4, 5, 6, 7, 8].map(g => { const gr = Progress.grade(p, g), touched = gr.skills.some(s => s.tries);
+      return el('button', { class: 'gchip' + (g === vg ? ' on' : '') + (g === p.grade ? ' cur' : ''), onclick: () => { Sound.play('click'); again({ grade: g }); } },
+        el('span', {}, ORD(g)), el('small', {}, gr.done ? '✓ done' : touched ? `${gr.shown}%` : '—')); }));
+    const focus = (p.settings.focus[vg] || []).slice();
+    const skills = el('div', { class: 'skills' });
+    for (const id of MathEngine.GRADES[vg]) {
+      const sk = MathEngine.SKILLS[id], s = Progress.skill(p, id), on = !focus.length || focus.includes(id), pc = s.acc == null ? null : Math.round(s.acc * 100);
+      const lvl = s.mastered ? '⭐ Mastered' : s.step === 'prove' ? `Hard · ${Math.floor(s.hardScore)}/${s.need}` : s.level || '—';
+      skills.append(el('div', { class: 'skill' + (s.mastered ? ' done' : '') + (on ? '' : ' off') },
+        el('label', { class: 'toggle' }, el('input', { type: 'checkbox', checked: on ? true : null, onchange: e => {
+          const all = MathEngine.GRADES[vg]; let cur = p.settings.focus[vg] && p.settings.focus[vg].length ? p.settings.focus[vg].slice() : all.slice();
+          if (e.target.checked) { if (!cur.includes(id)) cur.push(id); } else cur = cur.filter(x => x !== id);
+          if (!cur.length) { e.target.checked = true; UI.toast('Keep at least one skill turned on.'); return; }
+          p.settings.focus[vg] = cur.length === all.length ? [] : cur; save(); again({}); } }), el('span', {}, sk.name)),
+        el('div', { class: 'sk-bar', title: s.mastered ? 'Mastered' : `${Math.round(s.prog * 100)}% of the way to mastered` }, el('i', { style: { width: Math.round(s.prog * 100) + '%' } })),
+        el('div', { class: 'sk-num' }, s.tries ? `${pc}% right of ${s.tries}` : 'not yet'), el('div', { class: 'sk-lvl' }, lvl)));
+    }
+    const viewNote = vg !== p.grade ? el('p', { class: 'muted' }, `Showing ${GRADE_NAME(vg)} skills. ${name} is in ${GRADE_NAME(p.grade)}; looking here doesn't change that.`) : null;
+    const how = el('details', { class: 'how' }, el('summary', {}, 'How progress is measured'),
+      el('p', {}, `Each skill fills up in two halves. First, the questions get harder each time ${name} answers right, until they reach Hard. Then, at Hard, every right answer adds a point and every miss takes 1½ away. 10 points masters the skill for good, which takes getting about 2 out of 3 Hard questions right, or better.`),
+      el('p', {}, `Grade progress is the average of the checked skills. ${name} gets gold at 25%, 50% and 75%, and graduates at 100% (if automatic move-up is on). Unchecked skills don't count. About 1 in 7 questions is review from the grade below; review keeps old skills fresh but doesn't count toward this grade.`),
+      el('p', { class: 'muted small' }, 'Progress from before this feature was added is estimated from earlier totals.'));
+    // grade history
+    const hist = (p.prog.history || []).slice().reverse().slice(0, 12).map(h => {
+      const t = h.type === 'done' ? `🎓 Finished ${GRADE_NAME(h.g)}${h.est ? ' (estimated from earlier play)' : ''}` : h.type === 'set' ? `Grade set to ${GRADE_NAME(h.g)} in the Parent Corner`
+        : h.auto ? `Moved up to ${GRADE_NAME(h.g)} automatically` : h.est ? `Progress tracking began in ${GRADE_NAME(h.g)}` : `Started ${GRADE_NAME(h.g)}`;
+      return el('div', { class: 'ghist' }, el('span', { class: 'gh-date' }, fmtDate(new Date(h.t))), el('span', {}, t));
+    });
+    // settings
+    const gradeSel = el('select', { class: 'txt', onchange: e => { const g = +e.target.value; Progress.parentSetGrade(p, g); save(); again({ grade: g }); } },
+      ...[1, 2, 3, 4, 5, 6, 7, 8].map(g => el('option', { value: g, selected: g === p.grade ? true : null }, GRADE_NAME(g))));
+    const toggle = (label, on, fn) => el('label', { class: 'toggle' }, el('input', { type: 'checkbox', checked: on ? true : null, onchange: e => { fn(e.target.checked); save(); } }), el('span', {}, label));
+    const ansSel = el('select', { class: 'txt', onchange: e => { p.settings.answer = e.target.value; save(); } }, el('option', { value: 'choices', selected: p.settings.answer !== 'typed' ? true : null }, 'Multiple choice'), el('option', { value: 'typed', selected: p.settings.answer === 'typed' ? true : null }, 'Type the answer (number pad)'));
+    let delArmed = false;
+    const del = el('button', { class: 'btn danger small', onclick: () => { if (!delArmed) { delArmed = true; del.textContent = 'Tap again to delete forever'; return; }
+      delete Store.data.profiles[p.id]; if (Game.profile && Game.profile.id === p.id) Game.profile = null; Store.save(); UI.toast(`${p.name} was deleted.`); this.title(); } }, `Delete ${p.name}'s wizard`);
+    const pinIn = el('input', { class: 'txt pin', type: 'password', inputmode: 'numeric', maxlength: 6, placeholder: Store.data.pin ? 'New PIN' : '4–6 digits' });
+    const pinRow = el('div', { class: 'row' }, pinIn,
+      el('button', { class: 'btn small', onclick: () => { const v = pinIn.value.trim(); if (!/^\d{4,6}$/.test(v)) { UI.toast('Use 4 to 6 digits.'); return; } Store.data.pin = v; Store.save(); UI.toast('Parent PIN saved.'); pinIn.value = ''; } }, Store.data.pin ? 'Change PIN' : 'Set PIN'),
+      Store.data.pin ? el('button', { class: 'btn small ghost', onclick: () => { Store.data.pin = null; Store.save(); UI.toast('PIN removed.'); this.parent(p.id, view); } }, 'Remove PIN') : null);
+    const body = el('div', { class: 'parent' }, tabs, hero, sum,
+      el('h3', {}, 'Progress over time'), ParentCharts.section(p, view.range, rng => again({ range: rng })),
+      el('h3', {}, 'Skills by grade'), chips, viewNote,
+      el('p', { class: 'muted' }, 'Bars show how close each skill is to mastered. Uncheck a skill to skip it; skipped skills don\'t count toward graduating.'), skills, how,
+      hist.length ? el('h3', {}, 'Grade history') : null, hist.length ? el('div', { class: 'ghists' }, hist) : null,
+      el('h3', {}, 'Settings'),
+      el('div', { class: 'setrow' }, el('span', {}, 'Math grade'), gradeSel),
+      toggle('🎓 Move up a grade automatically when every skill is mastered', p.settings.autoGrade !== false, v => { p.settings.autoGrade = v; }),
+      el('div', { class: 'setrow' }, el('span', {}, 'Answers'), ansSel),
+      toggle('⚡ Quick Cast bonus for fast answers (turn off if timing is stressful)', p.settings.quick !== false, v => p.settings.quick = v),
+      toggle('Mix in some review from the grade below', p.settings.review !== false, v => p.settings.review = v),
+      el('h3', {}, 'Parent PIN'), el('p', { class: 'muted' }, 'Optional. Locks this Parent Corner so the grade can\'t be changed without it.'), pinRow,
+      el('h3', {}, 'Danger zone'), del,
+      el('p', { class: 'muted small' }, 'Progress is saved in this browser on this device.'));
+    this.show(this.card('👪 Parent Corner', body, { cls: 'wide', onClose: back }));
+  },
+});
+
+/* =====================================================================
    MAIN — game state, input, loop, boot
    ===================================================================== */
 let VW = window.innerWidth, VH = window.innerHeight, DPR = 1, ZOOM = 1;
@@ -5160,18 +5714,20 @@ const Game = {
   maxHP(p = this.profile) { return 100 + 18 * (p.level - 1) + byId(ROBES, p.equip.robe).hp; },
   create(st) {
     const id = 'w' + Date.now().toString(36) + randi(100, 999);
-    Store.data.profiles[id] = this.fix({ id, name: st.name, grade: st.grade, school: st.school, look: Object.assign({}, st.look), equip: { wand: 'twig', robe: 'apprentice', hat: st.look.hat } });
+    const p = this.fix({ id, name: st.name, grade: st.grade, school: st.school, look: Object.assign({}, st.look), equip: { wand: 'twig', robe: 'apprentice', hat: st.look.hat } });
+    p.prog.intro = true; Store.data.profiles[id] = p; // new players learn about grade progress from the HUD
     Store.save(); this.play(id, true);
   },
   fix(p) { // fills in anything missing (new players and older saves)
     const d = { level: 1, xp: 0, gold: 25, hp: 100, equip: { wand: 'twig', robe: 'apprentice', hat: 'pointy' }, owned: { wand: ['twig'], robe: ['apprentice'], hat: ['pointy', 'none', 'beanie', 'cap'] },
       potions: { small: 3, big: 0, mega: 0 }, pets: [], buddy: null, quest: 0, flags: {}, bosses: {}, zoneWins: {}, map: 'village', pos: null,
-      stats: { q: 0, c: 0, wins: 0, best: 0, time: 0, skills: {}, recent: [] }, settings: { answer: 'choices', quick: true, review: true, focus: {} }, created: Date.now(), last: Date.now() };
+      stats: { q: 0, c: 0, wins: 0, best: 0, time: 0, skills: {}, recent: [] }, settings: { answer: 'choices', quick: true, review: true, focus: {}, autoGrade: true }, created: Date.now(), last: Date.now() };
     for (const k in d) { if (p[k] == null) p[k] = d[k]; else if (typeof d[k] === 'object' && !Array.isArray(d[k])) for (const kk in d[k]) if (p[k][kk] == null) p[k][kk] = d[k][kk]; }
     if (!p.owned.hat.includes(p.equip.hat)) p.owned.hat.push(p.equip.hat);
     p.pets.forEach(x => { if (x.stage == null) x.stage = 0; if (x.custom == null) { const sp = SPECIES[x.sp]; x.custom = !!x.name && x.name !== sp.name && x.name !== OLD_PET_NAMES[x.sp]; if (!x.custom) x.name = sp.name; } });
     if (!MAPS[p.map]) p.map = 'village';
     p.hp = clamp(p.hp, 1, this.maxHP(p));
+    Progress.ensure(p); // grade progress tracking (estimated from totals for older saves)
     return p;
   },
   play(id, isNew) {
@@ -5184,7 +5740,7 @@ const Game = {
     if (!p.flags.met) setTimeout(() => { if (!p.flags.met && this.profile === p && this.scene === 'world' && !World.busy && !UI.blocking()) { World.busy = true; Story.intro().finally(() => { World.busy = false; }); } }, 1100);
     this.save();
   },
-  save() { if (this.profile) { this.profile.last = Date.now(); Store.data.profiles[this.profile.id] = this.profile; } Store.save(); },
+  save() { Progress.flush(); if (this.profile) { this.profile.last = Date.now(); Store.data.profiles[this.profile.id] = this.profile; } Store.save(); },
   gainXP(n) {
     const p = this.profile, out = { levels: [], spells: [] };
     if (p.level >= MAX_LEVEL) return out;
@@ -5272,7 +5828,7 @@ function frame(now) {
     if (Game.scene === 'world' && World.map) { World.update(dt); World.draw(ctx); }
     else if (Game.scene === 'battle') { Battle.update(dt); Battle.draw(ctx); }
     else drawTitle(ctx, now / 1000);
-    if (Game.profile && (Game.scene === 'world' || Game.scene === 'battle') && !document.hidden) Game.profile.stats.time += dt;
+    if (Game.profile && (Game.scene === 'world' || Game.scene === 'battle') && !document.hidden) { Game.profile.stats.time += dt; Progress.tick(Game.profile, dt); }
   } catch (err) { console.error(err); }
   requestAnimationFrame(frame);
 }
